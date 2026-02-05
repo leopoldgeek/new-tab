@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Hub IA</title>
+
+<style>
+body {
+  background:#0b0f0c;
+  color:#e0ffe0;
+  font-family: Arial, sans-serif;
+}
+
+#ai-tab {
+  width: 420px;
+  margin: 30px auto;
+  padding: 20px;
+  background:#111;
+  border:1px solid #0f0;
+  border-radius: 10px;
+}
+
+h2 {
+  text-align:center;
+  color:#0f0;
+}
+
+.link {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:#0e1a0e;
+  padding:10px;
+  margin:8px 0;
+  border-radius:6px;
+}
+
+.link a {
+  color:#7CFF7C;
+  text-decoration:none;
+}
+
+.link button {
+  background:#400;
+  color:#fff;
+  border:none;
+  cursor:pointer;
+  padding:4px 8px;
+}
+
+input {
+  width:100%;
+  margin-top:8px;
+  padding:8px;
+  background:#000;
+  border:1px solid #0f0;
+  color:#0f0;
+}
+
+button.add {
+  margin-top:10px;
+  width:100%;
+  padding:10px;
+  background:#0f0;
+  color:#000;
+  font-weight:bold;
+  border:none;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div id="ai-tab">
+  <h2>🔗 Hub IA</h2>
+
+  <div id="links"></div>
+
+  <input id="name" placeholder="Nom du lien">
+  <input id="url" placeholder="https://exemple.com">
+
+  <button class="add" onclick="addLink()">Ajouter un lien</button>
+</div>
+
+<script>
+const defaultLinks = [
+  { name: "ChatGPT", url: "https://chatgpt.com" },
+  { name: "Copilot", url: "https://copilot.microsoft.com" }
+];
+
+function getLinks() {
+  return JSON.parse(localStorage.getItem("ai_links")) || defaultLinks;
+}
+
+function saveLinks(links) {
+  localStorage.setItem("ai_links", JSON.stringify(links));
+}
+
+function render() {
+  const container = document.getElementById("links");
+  container.innerHTML = "";
+  getLinks().forEach((l, i) => {
+    container.innerHTML += `
+      <div class="link">
+        <a href="${l.url}" target="_blank">${l.name}</a>
+        <button onclick="removeLink(${i})">✖</button>
+      </div>`;
+  });
+}
+
+function addLink() {
+  const name = document.getElementById("name").value;
+  const url  = document.getElementById("url").value;
+  if (!name || !url) return alert("Champs manquants");
+
+  const links = getLinks();
+  links.push({ name, url });
+  saveLinks(links);
+  render();
+
+  document.getElementById("name").value = "";
+  document.getElementById("url").value  = "";
+}
+
+function removeLink(index) {
+  const links = getLinks();
+  links.splice(index, 1);
+  saveLinks(links);
+  render();
+}
+
+render();
+</script>
+
+</body>
+</html>
